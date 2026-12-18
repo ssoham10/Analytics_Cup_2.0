@@ -34,7 +34,7 @@ A match-blocked, out-of-fold logistic modelling approach for exposure using loca
 `19_clip_miner.py` exports PNG and GIF strips from tracking frames under explicit rules (expected, unexpected, no_option, contrast pairs, and set-piece shots). The coach cut (`python scripts/19_clip_miner.py`) selects 10 clips in three SkillCorner phase categories (5 Organized defence, 3 Defensive transitions, 2 Set pieces; adjustable with `--n-organized`, `--n-transitions`, `--n-setpieces`), at most one per match, with a fixed seed (0). Clips flag review candidates rather than proven mistakes, use event clocks with unverified broadcast offsets, and support single-game runs via `--match-id`. Terminology lives in `GLOSSARY.md`.
 
 ## Lessons
-Repeating `event_id` values across matches initially produced a spurious 99.7% engagement rate until we keyed joins on `match_id + event_id` — a reminder to audit "too clean" metrics on real data.
+Repeating `event_id` values across matches initially produced a spurious 99.7% engagement rate until it keyed joins on `match_id + event_id` — a reminder to audit "too clean" metrics on real data.
 
 ## Run
 `pip install -r requirements.txt`, fetch the data as described in `defvuln/data.py`, then run in this order: `python scripts/17_exposure_shot_bridge.py`, `python scripts/18_gap_model_and_replication.py` (`--boot 300` for a quick pass), `python scripts/19_clip_miner.py`, `python scripts/20_video_figures.py` (writes README Figure 2 and the candidate video figures). Scripts 04, 05 and 13-16 are the import chain of 17-18. Script 11 and 12 back the tracking null. All the other scripts are exploratory and not needed to reproduce the results. MIT licence (`LICENSE.md`).
