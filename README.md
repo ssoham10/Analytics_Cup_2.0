@@ -26,7 +26,7 @@ A match-blocked, out-of-fold logistic modelling approach for exposure using loca
 
 ## Null results and limits
 - Club-level traits remain unproven: across 12 clubs (2–7 games), split-half correlations are 0.44 for exposure residuals and -0.15 for shot residuals.
-- The tracking features we tried (scripts 11 and 12) added nothing we could establish.
+- The tracking features tried (scripts 11 and 12) added nothing that could be established.
 - Danger labels lean heavily on depth (31.5% behind the line, 9.3% at 10–20 m, 1.1% at 20–30 m), so part of the gap effect is mechanical.
 - All estimates are conditional associations, not causal. Opponent quality is not controlled.
 
@@ -37,4 +37,4 @@ A match-blocked, out-of-fold logistic modelling approach for exposure using loca
 Repeating `event_id` values across matches initially produced a spurious 99.7% engagement rate until it keyed joins on `match_id + event_id` — a reminder to audit "too clean" metrics on real data.
 
 ## Run
-`pip install -r requirements.txt`, fetch the data as described in `defvuln/data.py`, then run in this order: `python scripts/17_exposure_shot_bridge.py`, `python scripts/18_gap_model_and_replication.py` (`--boot 300` for a quick pass), `python scripts/19_clip_miner.py`, `python scripts/20_video_figures.py` (writes README Figure 2 and the candidate video figures). Scripts 04, 05 and 13-16 are the import chain of 17-18. Script 11 and 12 back the tracking null. All the other scripts are exploratory and not needed to reproduce the results. On macOS with python.org Python, run Install Certificates.command once if downloads fail with CERTIFICATE_VERIFY_FAILED. MIT licence (`LICENSE.md`).
+`pip install -r requirements.txt`, fetch the data as described in `defvuln/data.py`, then run in this order: `python scripts/17_exposure_shot_bridge.py`, `python scripts/18_gap_model_and_replication.py` (`--boot 300` for a quick pass), `python scripts/19_clip_miner.py`, `python scripts/20_video_figures.py` (writes README Figure 2 and the candidate video figures). Scripts 04, 05 and 13-16 are the import chain of 17-18. Script 11 and 12 back the tracking null. All the other scripts are exploratory and not needed to reproduce the results. For macOS: with python.org Python, run Install Certificates.command once if downloads fail with CERTIFICATE_VERIFY_FAILED. MIT licence (`LICENSE.md`).
